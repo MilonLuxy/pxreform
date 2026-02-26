@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{364a877e-8f49-4ad8-bc0f-0e5ea2394898}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{293719f0-131f-444e-b258-bb2945a1fde2}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="pxtone">
+      <UniqueIdentifier>{d503b74a-c5ae-4524-9856-674a04caec35}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pxtone\pxStdDef.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnEffects.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnEvelist.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnIO.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnPulse_Frequency.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnPulse_Noise.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnPulse_Oggv.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnPulse_Oscillator.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnMisc.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnService.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnUnit.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnWoice.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtnData.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+    <ClInclude Include="pxtone\pxtone.h">
+      <Filter>pxtone</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="face.ico">
+      <Filter>Resources</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnEffects.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnEvelist.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnPulse_Frequency.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnPulse_Noise.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnPulse_Oggv.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnPulse_Oscillator.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnMisc.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnService.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnUnit.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnWoice.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnWoicePTV.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnData.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtone.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnIO_Material.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnIO_V5.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnIO_x4x.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+    <ClCompile Include="pxtone\pxtnIO_PTI.cpp">
+      <Filter>pxtone</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resource.rc">
+      <Filter>Resources</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="pxtone\pti\bd6.ptnoise">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="pxtone\pti\hatc.ptnoise">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="pxtone\pti\rect784.ptvoice">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="pxtone\pti\saw784.ptvoice">
+      <Filter>Resources</Filter>
+    </None>
+    <None Include="pxtone\pti\tria784.ptvoice">
+      <Filter>Resources</Filter>
+    </None>
+  </ItemGroup>
+</Project>

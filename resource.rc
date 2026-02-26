@@ -1,0 +1,6 @@
+0 ICON "face.ico"
+PTV_TRIA784 PTI "pxtone/pti/tria784.ptvoice"
+PTV_SAW784  PTI "pxtone/pti/saw784.ptvoice"
+PTV_RECT784 PTI "pxtone/pti/rect784.ptvoice"
+PTN_HATC    PTI "pxtone/pti/hatc.ptnoise"
+PTN_BD6     PTI "pxtone/pti/bd6.ptnoise"
