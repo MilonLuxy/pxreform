@@ -1,6 +1,13 @@
-﻿#include "pxtnPulse_Noise.h"
+#include "pxtnPulse_Noise.h"
 #include "pxtnIO.h"
 
+
+#define PTV_SMPSIZE              200 // adjusts sample size to tune voices correctly
+
+#define PTV_DEFAULTBASICKEY   0x4500 // for 100 samples
+#define PTV_SIZEPER_OCT        0xC00 // for each octave
+#define PTV_TARGETKEY         ( PTV_SIZEPER_OCT * (PTV_SMPSIZE/100) - PTV_SIZEPER_OCT )
+#define PTV_FINALKEY          ( PTV_DEFAULTBASICKEY - PTV_TARGETKEY )
 
 ////////////////////////////////////////
 // Structs            //////////////////
@@ -169,13 +176,13 @@ b32 pxtnIO_matePTV_Convert_and_Write( FILE *fp, WOICE_STRUCT *p_voice, s32 x3x_u
 	b32 b_ret = _false;
 	ptvINSTANCE *p_vi = &p_voice->_voinsts[ 0 ];
 
-	pxtnWoice_BuildPTV( p_voice, p_vi->smp_body_w, _DEFAULT_CH_NUM, _DEFAULT_SPS, _DEFAULT_BPS );
+	pxtnWoice_BuildPTV( p_voice, PTV_SMPSIZE, _DEFAULT_CH_NUM, _DEFAULT_SPS, _DEFAULT_BPS );
 	u32 buf_size = ( p_vi->smp_head_w + p_vi->smp_body_w + p_vi->smp_tail_w ) * _DEFAULT_CH_NUM * _DEFAULT_BPS / 8;
 	
 	ptvUNIT   *p_vc = &p_voice->_voices[ 0 ];
 	_MATERIALSTRUCT_PCM pcm = {0};
 	pcm.x3x_unit_no = (u16)x3x_unit_no      ;
-	pcm.basic_key   = (u16)0x4500           ;//p_vc->basic_key;//EVENTDEFAULT_BASICKEY;
+	pcm.basic_key   = (u16)PTV_FINALKEY     ;//p_vc->basic_key;//EVENTDEFAULT_BASICKEY;
 	pcm.voice_flags =      p_vc->voice_flags;
 	pcm.ch          =     _DEFAULT_CH_NUM   ;
 	pcm.bps         =     _DEFAULT_BPS      ;
