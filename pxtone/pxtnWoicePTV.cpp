@@ -1,4 +1,4 @@
-﻿#include "pxtnWoice.h"
+#include "pxtnWoice.h"
 #include "pxtnData.h"
 
 //                           01234567
@@ -249,6 +249,82 @@ static u32 _Envelope_Size( const ptvUNIT *p_vc )
 
 	return size;
 }
+static void _Create_Envelope( ptvUNIT *p_vc )
+{
+	p_vc->data_flags |= PTV_DATAFLAG_ENVELOPE;
+	p_vc->envelope.fps      = 100;
+	p_vc->envelope.head_num = 1;
+	p_vc->envelope.body_num = 0;
+	p_vc->envelope.tail_num = 1;
+
+	s32 num = p_vc->envelope.head_num + p_vc->envelope.body_num + p_vc->envelope.tail_num;
+	if( !(p_vc->envelope.points = (pxPOINT*)malloc( sizeof(pxPOINT) * num )) ) return;
+	memset( p_vc->envelope.points, 0, sizeof(pxPOINT) * num );
+
+	p_vc->envelope.points[ 0 ].y = 128;
+	p_vc->envelope.points[ 1 ].x = 1;
+	p_vc->envelope.points[ 1 ].y = 1;
+}
+static b32 _Convert_Coordinate_to_Overtone( ptvUNIT *p_vc, const char *name, s32 v )
+{
+	const s32 AMP_NUM = p_vc->wave.reso, TONE_NUM = 31;
+	const f32 PI = 3.14159265358979323846f;
+	f32 *samples = new f32[ AMP_NUM ];
+	s32 p = 0;
+
+	// Samples the Coordinate points
+    for( s32 i = 0; i < AMP_NUM; i++ )
+    {
+		pxPOINT a, b;
+		f32 t = 0;
+        while( p + 1 < p_vc->wave.num && p_vc->wave.points[ p + 1 ].x <= i ) p++;
+
+        a = p_vc->wave.points[ p ];
+        b = p_vc->wave.points[ (p + 1) % p_vc->wave.num ];
+
+		// wraps around
+        if( b.x <= a.x ) b.x += AMP_NUM; t  = (f32)( i   - a.x );
+        if( i   <  a.x ) t   += AMP_NUM; t /= (f32)( b.x - a.x );
+
+        samples[ i ] = ( a.y + t * (b.y - a.y) ) / 128.0f;
+    }
+
+	pxPOINT *newPoints = NULL;
+	if( !(newPoints = (pxPOINT*)malloc( sizeof(pxPOINT) * TONE_NUM )) ){ delete[] samples; return _false; }
+	memset( newPoints, 0, sizeof(pxPOINT) * TONE_NUM );
+
+	// Fourier conversion
+	for( s32 k = 1; k <= TONE_NUM; k++ )
+	{
+		f32 re = 0, im = 0;
+
+		for( s32 i = 0; i < AMP_NUM; i++ )
+		{
+			f32 angle = 2 * PI * k * i / AMP_NUM;
+
+			re += samples[ i ] * cos( angle );
+			im -= samples[ i ] * sin( angle );
+		}
+		re *= 2.0 / AMP_NUM;
+		im *= 2.0 / AMP_NUM;
+
+		newPoints[ k - 1 ].x = k;
+		newPoints[ k - 1 ].y = (s32)round( sqrt( re * re + im * im ) * k * 127.0 );
+
+		// Caps the hamonics
+		if( newPoints[ k - 1 ].y < -128 ) newPoints[ k - 1 ].y = -128;
+		if( newPoints[ k - 1 ].y >  128 ) newPoints[ k - 1 ].y =  128;
+	}
+
+	delete[] samples;
+	if( p_vc->wave.points ) free( p_vc->wave.points );
+	p_vc->wave.points = newPoints;
+	p_vc->wave.num    = TONE_NUM;
+	p_vc->type        = VOICETYPE_Overtone;
+	printf( "\n* converted ptVoice [%s-%s] wave from \'Coordinate\' to \'Oscillator\'", name, v ? "B" : "A" );
+
+	return _true;
+}
 
 
 
@@ -293,10 +369,19 @@ b32 pxtnWoicePTV_Write( FILE *fp, s32 *p_total, WOICE_STRUCT *p_voice, s32 ver )
 		memcpy( &work, &p_vc->tuning, 4                          );
 		if( !ddv_Variable_Write( work             , fp, &total ) ) goto term;
 		if( !ddv_Variable_Write( p_vc->voice_flags, fp, &total ) ) goto term;
+
+		if( ver < 4 && // _FMTMODE_x2x_mid_PTV
+			!(p_vc->data_flags & PTV_DATAFLAG_ENVELOPE) ) _Create_Envelope( p_vc );
+		if( ver == 2 && p_vc->type == VOICETYPE_Coodinate ) // _FMTMODE_x1x_old_PTV
+		{
+			if( !_Convert_Coordinate_to_Overtone( p_vc, p_voice->_name, v ) ) goto term;
+		}
+
 		if( !ddv_Variable_Write( p_vc->data_flags , fp, &total ) ) goto term;
 
 		if( p_vc->data_flags & PTV_DATAFLAG_WAVE     && !_Write_Wave    ( fp, p_vc, &total ) ) goto term;
 		if( p_vc->data_flags & PTV_DATAFLAG_ENVELOPE && !_Write_Envelope( fp, p_vc, &total ) ) goto term;
+		if( p_vc->envelope.points ) free( p_vc->envelope.points );
 	}
 
 	// total size
