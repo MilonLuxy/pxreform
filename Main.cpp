@@ -1,4 +1,4 @@
-﻿//
+//
 // Created by Milon Luxy 26/02/17.
 // Mew~
 //
@@ -104,7 +104,14 @@ Next:
 	if( !bNext )
 	{
 		bNext = TRUE;
-		strcpy( path, input );
+		if( PathIsFileSpec( input ) )
+		{
+			GetModuleFileName( NULL, path, sizeof(path) );
+			PathRemoveFileSpec( path );
+			strcat( path, "\\"  );
+			strcat( path, input );
+		}
+		else strcpy( path, input );
 		memset( input, 0, sizeof( input ) );
 		char_num = 2;
 		printf( "\n\nChoose what format to convert:\n"
